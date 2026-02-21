@@ -9,3 +9,56 @@ Elderly parents whose children live far away face anxiety and logistical challen
 Sahayathrika solves this problem by connecting users with verified, empathetic female healthcare companions, ensuring safety, dignity, emotional comfort, and logistical support during medical visits.
 
 This platform bridges the gap in healthcare accessibility by combining compassion with professional reliability.
+
+
+
+
+🛠 Tech Stack
+Frontend
+
+React.js
+
+Vite
+
+Tailwind CSS
+
+Lucide React (Icons)
+
+React Hooks
+
+Backend (Planned / Optional Integration)
+
+Node.js
+
+Express.js
+
+REST API
+
+Deployment
+
+Vercel
+
+🚀 Features 
+
+✅ Companion Booking Interface
+
+✅ Verified Female Companion System
+
+✅ Multi-step Registration Flow
+
+✅ Secure Authentication Ready Structure
+
+✅ Responsive UI (Mobile + Desktop Friendly)
+
+✅ Clean Component-Based Architecture
+
+✅ Privacy-Centric User Flow
+
+✅ Scalable Backend Integration Ready
+
+
+
+👥 Team Members
+
+Devinandana S 
+

@@ -1,0 +1,207 @@
+.landing-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    position: relative;
+    overflow: visible;
+    padding: 40px 24px;
+}
+
+/* Decorative blobs */
+.lp-blob {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(60px);
+}
+
+.lp-blob-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(194, 24, 91, 0.12) 0%, transparent 70%);
+    top: -150px;
+    right: -100px;
+}
+
+.lp-blob-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(123, 31, 162, 0.1) 0%, transparent 70%);
+    bottom: -100px;
+    left: -80px;
+}
+
+.lp-blob-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(248, 187, 208, 0.25) 0%, transparent 70%);
+    top: 40%;
+    left: 10%;
+}
+
+/* Center content */
+.lp-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-width: 640px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Logo */
+.lp-logo-wrap {
+    margin-bottom: 28px;
+}
+
+.lp-logo {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: var(--rose-pale);
+    padding: 12px;
+    object-fit: contain;
+    box-shadow: 0 12px 48px rgba(194, 24, 91, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.lp-logo:hover {
+    transform: scale(1.05);
+}
+
+/* App name */
+.lp-name-wrap {
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.lp-app-name {
+    font-family: var(--font-heading) !important;
+    font-size: clamp(3rem, 8vw, 5.5rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: -2px;
+    line-height: 1 !important;
+    display: block !important;
+    /* Color fallback before chars are split */
+    color: var(--rose);
+}
+
+/* Each char gets its own gradient via GSAP SplitText */
+.lp-app-name .split-char {
+    display: inline-block !important;
+    transform-origin: bottom center;
+    background: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    padding-bottom: 6px;
+}
+
+/* Motto */
+.lp-motto-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 40px;
+    min-height: 80px;
+}
+
+.lp-motto-styled {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    letter-spacing: 0.3px;
+    line-height: 1.5;
+    word-spacing: 1px;
+    margin: 0;
+}
+
+.lp-motto-styled .split-word {
+    display: inline-block;
+    padding: 0 3px;
+}
+
+/* CTA */
+.lp-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.lp-btn {
+    font-size: 1rem;
+    padding: 14px 40px;
+    border-radius: var(--radius-full);
+}
+
+.lp-btn-register {
+    background: var(--rose);
+    color: white;
+    box-shadow: 0 4px 14px rgba(194, 24, 91, 0.3);
+    transition: all 0.3s ease;
+}
+
+.lp-btn-register:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(194, 24, 91, 0.4);
+    background: var(--purple);
+}
+
+/* Trust row */
+.lp-trust {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeIn 0.6s ease;
+}
+
+.lp-dot {
+    opacity: 0.4;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .lp-logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .lp-cta {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .lp-btn {
+        width: 100%;
+        justify-content: center;
+        max-width: 300px;
+    }
+}

@@ -1,0 +1,516 @@
+/* --- GENERAL LAYOUT --- */
+.pd-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 70px);
+    background: #f8f9fa;
+}
+
+.pd-layout-inner {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.pd-top-bar {
+    background: var(--white);
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pd-back-btn {
+    background: none;
+    border: none;
+    color: var(--text-mid);
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: color 0.2s;
+}
+
+.pd-back-btn:hover {
+    color: var(--rose);
+}
+
+.pd-notification {
+    position: relative;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.pd-notif-dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    background: #e53935;
+    border-radius: 50%;
+    border: 2px solid var(--white);
+}
+
+/* --- SIDEBAR --- */
+.pd-sidebar {
+    width: 260px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.pd-profile-summary {
+    padding: 24px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.pd-avatar {
+    font-size: 3rem;
+    margin-bottom: 12px;
+}
+
+.pd-profile-summary h3 {
+    font-family: var(--font-heading);
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.pd-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.pd-badge.active {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.pd-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 0;
+}
+
+.pd-nav-btn {
+    background: none;
+    border: none;
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pd-nav-btn:hover {
+    background: #fdf2f6;
+    color: var(--rose);
+}
+
+.pd-nav-btn.active {
+    background: #fce4ec;
+    color: var(--rose-dark);
+    border-right: 3px solid var(--rose);
+}
+
+
+/* --- MAIN CONTENT AREA --- */
+.pd-main {
+    flex: 1;
+    padding: 32px 48px;
+    overflow-y: auto;
+}
+
+.pd-page-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+}
+
+.pd-empty-state {
+    color: var(--text-soft);
+    font-style: italic;
+}
+
+
+/* --- CLINIC SEARCH --- */
+.pd-search-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.pd-search-input {
+    flex: 1;
+    padding: 14px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 1rem;
+    background: var(--white);
+}
+
+.pd-search-btn {
+    padding: 0 24px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.pd-clinic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.pd-clinic-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.pd-clinic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.clinic-gallery-container {
+    height: 160px;
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.clinic-gallery-container::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari */
+}
+
+.clinic-img-wrapper {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    scroll-snap-align: start;
+}
+
+.clinic-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-indicators {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    pointer-events: none;
+}
+
+.gallery-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transition: background 0.2s;
+}
+
+.gallery-dot.active {
+    background: white;
+}
+
+.clinic-safety-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(4px);
+    z-index: 2;
+}
+
+.safety-green {
+    background: rgba(46, 125, 50, 0.9);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.safety-yellow {
+    background: rgba(255, 179, 0, 0.9);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.safety-red {
+    background: rgba(198, 40, 40, 0.9);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.clinic-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.clinic-name {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.clinic-loc {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.clinic-features {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    line-height: 1.4;
+    margin-bottom: 24px;
+}
+
+.clinic-btn-wrapper {
+    margin-top: auto;
+}
+
+/* --- COMPANION LIST --- */
+.pd-companion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.pd-comp-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.comp-info-block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.comp-avatar {
+    font-size: 2.5rem;
+    background: #fdf2f6;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.comp-details h4 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.comp-rating {
+    font-size: 0.9rem;
+    color: #ffb300;
+    font-weight: 600;
+}
+
+.comp-prof {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+}
+
+/* --- BOOKING MODAL --- */
+.pd-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.pd-modal-content {
+    background: var(--white);
+    padding: 32px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.pd-modal-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--rose-dark);
+    margin-bottom: 8px;
+}
+
+.pd-form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.pd-form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+}
+
+.pd-input {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.pd-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+/* --- BOOKINGS / QR --- */
+.pd-booking-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.pd-bkg-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.pd-bkg-clinic {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--text-dark);
+}
+
+.pd-bkg-status {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pd-bkg-status.pending {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.pd-bkg-status.approved {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.pd-bkg-status.active {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.pd-bkg-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.pd-bkg-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.pd-bkg-label {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.pd-bkg-val {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.pd-qr-block {
+    text-align: center;
+    background: #fafafa;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px dashed #ccc;
+}
+
+.pd-qr-code {
+    width: 150px;
+    height: 150px;
+    background: #fff;
+    border: 8px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 16px;
+}
+
+.pd-qr-text {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    margin-bottom: 16px;
+}

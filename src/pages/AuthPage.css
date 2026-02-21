@@ -1,0 +1,442 @@
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background decorative circles */
+.auth-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-bg-circle-1 {
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(194, 24, 91, 0.08) 0%, transparent 70%);
+    top: -120px;
+    right: -120px;
+}
+
+.auth-bg-circle-2 {
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(123, 31, 162, 0.07) 0%, transparent 70%);
+    bottom: -80px;
+    left: -80px;
+}
+
+/* Base Form elements reset for AuthPage */
+.auth-error {
+    font-size: 0.82rem;
+    color: #c62828;
+    background: #ffebee;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    border-left: 3px solid #c62828;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 13px;
+    font-size: 0.95rem;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    margin-top: 4px;
+}
+
+/* YIP Inspired Card */
+.yip-card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 12px 60px rgba(194, 24, 91, 0.08);
+    padding: 40px 32px;
+    width: 100%;
+    max-width: 440px;
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.yip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.yip-back {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    color: var(--text-soft);
+    cursor: pointer;
+    padding: 8px 0;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.yip-back:hover {
+    color: var(--rose);
+}
+
+.yip-small-logo {
+    height: 40px;
+    width: 40px;
+    object-fit: contain;
+    background: var(--rose-pale);
+    border-radius: 50%;
+    padding: 6px;
+    box-shadow: 0 4px 12px rgba(194, 24, 91, 0.15);
+}
+
+.yip-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+.yip-sub {
+    font-size: 0.88rem;
+    color: var(--text-soft);
+    text-align: center;
+    margin-top: 4px;
+    margin-bottom: 24px;
+}
+
+/* Role List */
+.yip-role-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.yip-role-card {
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    border: 1.5px solid #eaeaea;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.015);
+}
+
+.yip-role-card:hover {
+    border-color: var(--rose-light);
+    box-shadow: 0 8px 24px rgba(194, 24, 91, 0.08);
+    transform: translateY(-2px);
+}
+
+.yip-role-icon-bg {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    background: #f8fbff;
+}
+
+.yip-role-label {
+    flex: 1;
+    font-weight: 600;
+    font-family: var(--font-heading);
+    color: var(--text-dark);
+    font-size: 1.05rem;
+}
+
+.yip-action-btn {
+    border: 1px solid #ddd;
+    border-radius: var(--radius-sm);
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    transition: all 0.25s;
+}
+
+.yip-role-card:hover .yip-action-btn {
+    border-color: var(--rose);
+    color: var(--rose);
+    background: var(--rose-pale);
+}
+
+/* YIP Inputs */
+.yip-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.yip-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+
+.yip-form-group label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-mid);
+}
+
+.yip-input {
+    background: #f4f7fe;
+    border: 1px solid #e1e9fb;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.yip-input:focus {
+    background: #ffffff;
+    border-color: var(--rose-light);
+    box-shadow: 0 0 0 4px rgba(233, 30, 140, 0.08);
+    outline: none;
+}
+
+/* File Inputs */
+.yip-file-input {
+    background: #f4f7fe;
+    border: 1px dashed #c0ccf3;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.yip-file-input:hover {
+    background: #eff3fe;
+    border-color: #aebbf0;
+}
+
+.yip-file-input::-webkit-file-upload-button {
+    background: var(--rose-pale);
+    border: 1px solid var(--rose-light);
+    border-radius: 4px;
+    padding: 6px 12px;
+    color: var(--rose);
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-right: 12px;
+    transition: background 0.2s;
+}
+
+.yip-file-input::-webkit-file-upload-button:hover {
+    background: #fce4ec;
+}
+
+/* Scrollable Form Container */
+.yip-scroll-form {
+    max-height: 55vh;
+    overflow-y: auto;
+    padding-right: 8px;
+    padding-bottom: 8px;
+}
+
+.yip-scroll-form::-webkit-scrollbar {
+    width: 5px;
+}
+
+.yip-scroll-form::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.yip-scroll-form::-webkit-scrollbar-thumb {
+    background: #e1e9fb;
+    border-radius: 10px;
+}
+
+.yip-scroll-form::-webkit-scrollbar-thumb:hover {
+    background: #c0ccf3;
+}
+
+/* Password wrapper */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.yip-input-pass {
+    padding-right: 44px;
+}
+
+.pass-toggle {
+    position: absolute;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.pass-toggle:hover {
+    color: var(--rose);
+}
+
+/* Auth Action Buttons */
+.yip-main-btn {
+    background: #f64141;
+    /* YIP reference red button */
+    background: var(--gradient-main);
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 14px;
+    margin-top: 8px;
+}
+
+.yip-main-btn:hover {
+    box-shadow: 0 6px 20px rgba(194, 24, 91, 0.3);
+    transform: translateY(-2px);
+}
+
+.yip-sec-btn {
+    border: 1px solid var(--rose);
+    color: var(--rose);
+    background: transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 14px;
+}
+
+.yip-sec-btn:hover {
+    background: var(--rose-pale);
+    transform: translateY(-2px);
+}
+
+/* Divider */
+.yip-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    margin: 8px 0;
+}
+
+.yip-divider::before,
+.yip-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.yip-divider span {
+    padding: 0 16px;
+}
+
+/* Forgot pass */
+.forgot-pass-wrap {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -6px;
+}
+
+.forgot-pass {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    cursor: pointer;
+}
+
+.forgot-pass:hover {
+    color: var(--rose);
+    text-decoration: underline;
+}
+
+/* OTP Flow */
+.otp-boxes {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.yip-otp-box {
+    width: 48px;
+    height: 54px;
+    background: #f4f7fe;
+    border: 1px solid #e1e9fb;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--rose);
+    transition: all 0.2s;
+}
+
+.yip-otp-box:focus {
+    background: #ffffff;
+    border-color: var(--rose);
+    box-shadow: 0 0 0 4px rgba(233, 30, 140, 0.08);
+}
+
+/* Success Flow */
+.auth-success {
+    align-items: center;
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 3rem;
+}
+
+.success-badge {
+    background: var(--gradient-soft);
+    border: 1px solid var(--rose-soft);
+    border-radius: var(--radius-full);
+    padding: 10px 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--rose);
+}
+
+/* Trust Elements */
+.auth-trust {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    flex-wrap: wrap;
+}

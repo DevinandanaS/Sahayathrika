@@ -440,3 +440,153 @@
     color: var(--text-soft);
     flex-wrap: wrap;
 }
+
+/* ── Phone input with +91 prefix ──────────────────────────────────── */
+.phone-input-wrap {
+    display: flex;
+    align-items: center;
+    background: #f4f7fe;
+    border: 1px solid #e1e9fb;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.phone-input-wrap:focus-within {
+    background: #fff;
+    border-color: var(--rose-light);
+    box-shadow: 0 0 0 4px rgba(233, 30, 140, 0.08);
+}
+
+.phone-prefix {
+    padding: 12px 12px 12px 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    background: transparent;
+    border-right: 1px solid #e1e9fb;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.phone-with-prefix {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    flex: 1;
+}
+
+.phone-with-prefix:focus {
+    outline: none;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* ── Loading spinner ──────────────────────────────────────────────── */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.btn-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+}
+
+/* Disabled button state */
+.auth-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ── Dev OTP Banner ───────────────────────────────────────────────── */
+.dev-otp-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.88rem;
+    color: #795548;
+    margin-top: 16px;
+}
+
+.dev-otp-banner strong {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #e65100;
+    letter-spacing: 4px;
+    font-family: monospace;
+}
+
+/* ── OTP box filled state ─────────────────────────────────────────── */
+.otp-filled {
+    background: #fff0f6 !important;
+    border-color: var(--rose-light) !important;
+}
+
+/* ── Resend OTP ───────────────────────────────────────────────────── */
+.resend-wrap {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.resend-timer {
+    font-size: 0.82rem;
+    color: var(--text-soft);
+}
+
+.resend-btn {
+    background: none;
+    border: none;
+    color: var(--rose);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+    transition: opacity 0.2s;
+}
+
+.resend-btn:hover {
+    opacity: 0.75;
+}
+
+.resend-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ── Label note ───────────────────────────────────────────────────── */
+.label-note {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    font-weight: 400;
+}
+
+/* ── Firebase badge ────────────────────────────────────────────────── */
+.firebase-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff3e0;
+    border: 1px solid #ffcc80;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #e65100;
+    margin: 0 auto 4px;
+    width: fit-content;
+}

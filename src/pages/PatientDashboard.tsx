@@ -1,20 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getNearbyHospitals, searchHospitals, seedHospitals, type Hospital } from '../api';
 import './PatientDashboard.css';
 
 // --- MOCK DATA TYPES ---
 type Tab = 'search' | 'bookings' | 'profile';
-type SafetyStatus = 'green' | 'yellow' | 'red';
 type BookingStatus = 'pending' | 'approved' | 'active' | 'completed';
-
-interface Clinic {
-  id: string;
-  name: string;
-  location: string;
-  safety: SafetyStatus;
-  safetyNote: string;
-  imageUrls: string[];
-}
 
 interface Companion {
   id: string;
@@ -31,7 +22,7 @@ interface Companion {
 
 interface BookingRequest {
   id: string;
-  clinic: Clinic;
+  clinic: Hospital;
   companion: Companion;
   date: string;
   time: string;
@@ -40,53 +31,65 @@ interface BookingRequest {
   status: BookingStatus;
 }
 
-// --- MOCK DATA ---
-const mockClinics: Clinic[] = [
-  {
-    id: 'C1',
-    name: 'Apollo Cradle Wellness',
-    location: '14, Greams Road, Thousand Lights, Chennai',
-    safety: 'green',
-    safetyNote: 'Women-only staff, Private Changing Rooms, Highly Rated',
-    imageUrls: [
-      'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=400&h=250',
-      'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=400&h=250'
-    ]
-  },
-  {
-    id: 'C2',
-    name: 'City Care Hospital',
-    location: 'North T Nagar, Chennai',
-    safety: 'yellow',
-    safetyNote: 'Mixed staff, Crowded waiting area',
-    imageUrls: [
-      'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&q=80&w=400&h=250',
-      'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&q=80&w=400&h=250'
-    ]
-  },
-  {
-    id: 'C3',
-    name: 'Dr. Mehta\'s Women Care',
-    location: '2 Mc Nichols Road, Chetpet, Chennai',
-    safety: 'green',
-    safetyNote: 'Female Technicians, Excellent Security',
-    imageUrls: [
-      'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&q=80&w=400&h=250',
-      'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=400&h=250',
-      'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=400&h=250'
-    ]
-  },
-  {
-    id: 'C4',
-    name: 'Sunrise General Clinic',
-    location: 'Anna Salai, Mount Road, Chennai',
-    safety: 'red',
-    safetyNote: 'No dedicated female facilities reported',
-    imageUrls: [
-      'https://images.unsplash.com/photo-1504813184591-01572f98c85e?auto=format&fit=crop&q=80&w=400&h=250'
-    ]
-  }
-];
+// --- SUBCOMPONENTS ---
+const ClinicCard = ({ clinic, onBook }: { clinic: Hospital, onBook: (c: Hospital) => void }) => {
+  const [imgIdx, setImgIdx] = useState(0);
+
+  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const scrollLeft = e.currentTarget.scrollLeft;
+    const width = e.currentTarget.clientWidth;
+    const newIdx = Math.round(scrollLeft / width);
+    setImgIdx(newIdx);
+  };
+
+  const safetyBadgeText = {
+    green: '✅ Highly Secure (Women-Friendly)',
+    yellow: '⚠️ Moderate Safety',
+    red: '🛑 Low Safety Features',
+  };
+
+  return (
+    <div className="pd-clinic-card">
+       <div className="clinic-gallery-container" onScroll={handleScroll}>
+         {clinic.imageUrls.map((url, i) => (
+           <div key={i} className="clinic-img-wrapper">
+             <img src={url} alt={`${clinic.name} view ${i + 1}`} className="clinic-img" />
+           </div>
+         ))}
+         
+         {/* Safety Badge */}
+         <div className={`clinic-safety-badge safety-${clinic.safetyRating}`}>
+           {safetyBadgeText[clinic.safetyRating]}
+         </div>
+         
+         {/* Dots Indicator */}
+         {clinic.imageUrls.length > 1 && (
+           <div className="gallery-indicators">
+             {clinic.imageUrls.map((_, i) => (
+               <div key={i} className={`gallery-dot ${i === imgIdx ? 'active' : ''}`}></div>
+             ))}
+           </div>
+         )}
+       </div>
+       <div className="clinic-info">
+          <h4 className="clinic-name">{clinic.name}</h4>
+          <p className="clinic-loc" style={{marginBottom: 8}}>📍 {clinic.address}</p>
+          {clinic.distance && (
+            <p style={{fontSize: '0.85rem', color: '#666', marginBottom: 8}}>
+              🚶 {clinic.distance} km away
+            </p>
+          )}
+          <p className="clinic-features">"{clinic.safetyNote}"</p>
+          
+          <div className="clinic-btn-wrapper">
+             <button className="btn-outline" style={{width: '100%'}} onClick={() => onBook(clinic)}>
+               Book Companion
+             </button>
+          </div>
+       </div>
+    </div>
+  );
+};
 
 const mockCompanions: Companion[] = [
   { 
@@ -127,68 +130,26 @@ const mockCompanions: Companion[] = [
   }
 ];
 
-// --- SUBCOMPONENTS ---
-const ClinicCard = ({ clinic, onBook }: { clinic: Clinic, onBook: (c: Clinic) => void }) => {
-  const [imgIdx, setImgIdx] = useState(0);
-
-  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const scrollLeft = e.currentTarget.scrollLeft;
-    const width = e.currentTarget.clientWidth;
-    const newIdx = Math.round(scrollLeft / width);
-    setImgIdx(newIdx);
-  };
-
-  return (
-    <div className="pd-clinic-card">
-       <div className="clinic-gallery-container" onScroll={handleScroll}>
-         {clinic.imageUrls.map((url, i) => (
-           <div key={i} className="clinic-img-wrapper">
-             <img src={url} alt={`${clinic.name} view ${i + 1}`} className="clinic-img" />
-           </div>
-         ))}
-         
-         {/* Safety Badge */}
-         <div className={`clinic-safety-badge safety-${clinic.safety}`}>
-           {clinic.safety === 'green' && '✅ Highly Secure (Women-Friendly)'}
-           {clinic.safety === 'yellow' && '⚠️ Moderate Safety'}
-           {clinic.safety === 'red' && '🛑 Low Safety Features'}
-         </div>
-         
-         {/* Dots Indicator */}
-         {clinic.imageUrls.length > 1 && (
-           <div className="gallery-indicators">
-             {clinic.imageUrls.map((_, i) => (
-               <div key={i} className={`gallery-dot ${i === imgIdx ? 'active' : ''}`}></div>
-             ))}
-           </div>
-         )}
-       </div>
-       <div className="clinic-info">
-          <h4 className="clinic-name">{clinic.name}</h4>
-          <p className="clinic-loc" style={{marginBottom: 8}}>📍 {clinic.location}</p>
-          <p className="clinic-features">"{clinic.safetyNote}"</p>
-          
-          <div className="clinic-btn-wrapper">
-             <button className="btn-outline" style={{width: '100%'}} onClick={() => onBook(clinic)}>
-               Book Companion
-             </button>
-          </div>
-       </div>
-    </div>
-  );
-};
-
 // --- COMPONENT ---
 export default function PatientDashboard() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<Tab>('search');
   
+  // Geolocation State
+  const [userLocation, setUserLocation] = useState<{lat: number, lng: number} | null>(null);
+  const [locationError, setLocationError] = useState('');
+  const [loadingLocation, setLoadingLocation] = useState(false);
+  
+  // Hospital State
+  const [hospitals, setHospitals] = useState<Hospital[]>([]);
+  const [loadingHospitals, setLoadingHospitals] = useState(false);
+  
   // Search State
   const [searchQuery, setSearchQuery] = useState('');
-  const [filteredClinics, setFilteredClinics] = useState(mockClinics);
+  const [filteredClinics, setFilteredClinics] = useState<Hospital[]>([]);
   
   // Booking Flow State
-  const [selectedClinic, setSelectedClinic] = useState<Clinic | null>(null);
+  const [selectedClinic, setSelectedClinic] = useState<Hospital | null>(null);
   const [viewingCompanion, setViewingCompanion] = useState<Companion | null>(null);
   const [selectedCompanion, setSelectedCompanion] = useState<Companion | null>(null);
   const [showBookingModal, setShowBookingModal] = useState(false);
@@ -216,24 +177,121 @@ export default function PatientDashboard() {
     sessionStorage.setItem('patientBookings', JSON.stringify(myBookings));
   }, [myBookings]);
   
-  // Profile State
-  const [patientName] = useState('Anjali Desai');
+  // Profile State - Get from localStorage
+  const [patientData] = useState(() => {
+    const userData = localStorage.getItem('sahayathrika_user');
+    if (userData) {
+      try {
+        return JSON.parse(userData);
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  });
+  
+  const patientName = patientData?.name || 'Patient';
+  const patientPhone = patientData?.phone || '';
+  
   const [emergencyContacts, setEmergencyContacts] = useState<{name: string, phone: string}[]>([]);
   const [isAddingContact, setIsAddingContact] = useState(false);
   
-  // Handlers
+  // Get user's location on component mount
   useEffect(() => {
-    if (searchQuery.trim() === '') {
-      setFilteredClinics(mockClinics);
-    } else {
-      const q = searchQuery.toLowerCase();
-      setFilteredClinics(mockClinics.filter(c => 
-        c.name.toLowerCase().includes(q) || c.location.toLowerCase().includes(q)
-      ));
+    if (activeTab === 'search' && !userLocation && !locationError) {
+      getUserLocation();
     }
-  }, [searchQuery]);
-
-  const handleBookClinic = (clinic: Clinic) => {
+  }, [activeTab]);
+  
+  // Fetch nearby hospitals when location is available
+  useEffect(() => {
+    if (userLocation && hospitals.length === 0) {
+      fetchNearbyHospitals();
+    }
+  }, [userLocation]);
+  
+  const getUserLocation = () => {
+    setLoadingLocation(true);
+    setLocationError('');
+    
+    if (!navigator.geolocation) {
+      setLocationError('Geolocation is not supported by your browser.');
+      setLoadingLocation(false);
+      return;
+    }
+    
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setUserLocation({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+        setLoadingLocation(false);
+      },
+      (error) => {
+        console.error('Geolocation error:', error);
+        setLocationError('Unable to get your location. Please enable location access.');
+        setLoadingLocation(false);
+        // Fallback to Chennai center coordinates
+        setUserLocation({ lat: 13.0827, lng: 80.2707 });
+      }
+    );
+  };
+  
+  const fetchNearbyHospitals = async () => {
+    if (!userLocation) return;
+    
+    setLoadingHospitals(true);
+    try {
+      const response = await getNearbyHospitals(userLocation.lat, userLocation.lng, 10); // 10km radius
+      if (response.success) {
+        setHospitals(response.hospitals);
+        setFilteredClinics(response.hospitals);
+      }
+    } catch (error) {
+      console.error('Failed to fetch hospitals:', error);
+      // If API fails, seed sample data
+      try {
+        await seedHospitals();
+        const response = await getNearbyHospitals(userLocation.lat, userLocation.lng, 10);
+        if (response.success) {
+          setHospitals(response.hospitals);
+          setFilteredClinics(response.hospitals);
+        }
+      } catch (seedError) {
+        console.error('Failed to seed hospitals:', seedError);
+      }
+    } finally {
+      setLoadingHospitals(false);
+    }
+  };
+  
+  const handleSearch = async () => {
+    if (searchQuery.trim() === '') {
+      setFilteredClinics(hospitals);
+      return;
+    }
+    
+    setLoadingHospitals(true);
+    try {
+      const response = await searchHospitals(searchQuery, 'Chennai');
+      if (response.success) {
+        setFilteredClinics(response.hospitals);
+      }
+    } catch (error) {
+      console.error('Search failed:', error);
+      // Fallback to local filter
+      const q = searchQuery.toLowerCase();
+      setFilteredClinics(hospitals.filter(h => 
+        h.name.toLowerCase().includes(q) || h.address.toLowerCase().includes(q)
+      ));
+    } finally {
+      setLoadingHospitals(false);
+    }
+  };
+  
+  // Handlers
+  const handleBookClinic = (clinic: Hospital) => {
     setSelectedClinic(clinic);
     // Move to companion selection step
   };
@@ -357,24 +415,49 @@ export default function PatientDashboard() {
           {/* TAB: SEARCH CLINICS */}
           {activeTab === 'search' && !selectedClinic && (
             <div>
-              <h2 className="pd-page-title">Find Safe Clinics</h2>
+              <h2 className="pd-page-title">Find Safe Clinics Near You</h2>
+              
+              {loadingLocation && (
+                <p style={{color: '#666', marginBottom: 16}}>📍 Getting your location...</p>
+              )}
+              
+              {locationError && (
+                <p style={{color: '#d32f2f', marginBottom: 16}}>⚠️ {locationError}</p>
+              )}
+              
+              {userLocation && (
+                <p style={{color: '#2e7d32', marginBottom: 16, fontSize: '0.9rem'}}>
+                  ✅ Showing hospitals within 10km of your location
+                </p>
+              )}
               
               <div className="pd-search-bar">
                 <input 
                   type="text" 
                   className="pd-search-input" 
-                  placeholder="Search by area, hospital name..." 
+                  placeholder="Search by hospital name, area..." 
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
+                  onKeyDown={e => e.key === 'Enter' && handleSearch()}
                 />
-                <button className="btn-primary pd-search-btn">Search</button>
+                <button className="btn-primary pd-search-btn" onClick={handleSearch} disabled={loadingHospitals}>
+                  {loadingHospitals ? 'Searching...' : 'Search'}
+                </button>
               </div>
 
-              <div className="pd-clinic-grid">
-                {filteredClinics.map(clinic => (
-                  <ClinicCard key={clinic.id} clinic={clinic} onBook={handleBookClinic} />
-                ))}
-              </div>
+              {loadingHospitals ? (
+                <p style={{textAlign: 'center', padding: '40px', color: '#666'}}>Loading hospitals...</p>
+              ) : filteredClinics.length === 0 ? (
+                <p style={{textAlign: 'center', padding: '40px', color: '#666'}}>
+                  No hospitals found. Try adjusting your search or location.
+                </p>
+              ) : (
+                <div className="pd-clinic-grid">
+                  {filteredClinics.map(clinic => (
+                    <ClinicCard key={clinic._id} clinic={clinic} onBook={handleBookClinic} />
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -560,7 +643,7 @@ export default function PatientDashboard() {
                 </div>
                 <div className="pd-bkg-col" style={{marginBottom: 16}}>
                   <span className="pd-bkg-label">Registered Mobile</span>
-                  <span className="pd-bkg-val">+91 9000012345</span>
+                  <span className="pd-bkg-val">+91 {patientPhone}</span>
                 </div>
                 <div className="pd-bkg-col">
                   <span className="pd-bkg-label">Account Type</span>

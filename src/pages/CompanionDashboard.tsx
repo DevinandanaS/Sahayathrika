@@ -75,22 +75,41 @@ const mockHistory: Booking[] = [
 
 export default function CompanionDashboard() {
   const navigate = useNavigate();
-  const [profileStatus, setProfileStatus] = useState<ProfileStatus>('incomplete');
+  // Profile data - Get from localStorage
+  const [companionData] = useState(() => {
+    const userData = localStorage.getItem('sahayathrika_user');
+    if (userData) {
+      try {
+        return JSON.parse(userData);
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  });
+  
+  const companionName = companionData?.name || 'Companion';
+  const companionMobile = companionData?.phone || '';
+  const companionStatus = companionData?.status || 'pending';
+  
+  const [profileStatus, setProfileStatus] = useState<ProfileStatus>(
+    companionStatus === 'approved' ? 'approved' : 
+    companionStatus === 'pending' ? 'pending' : 
+    'incomplete'
+  );
+  
   const [activeTab, setActiveTab] = useState<Tab>('bookings');
   
   // Bookings State
   const [bookings, setBookings] = useState<Booking[]>(initialMockBookings);
 
-  // Profile data (simulating data entered during registration)
-  const [companionName] = useState('Sarah Khan');
-  const [companionMobile] = useState('9876543210');
   const [emergencyContact, setEmergencyContact] = useState('');
   const [isEditingEmergency, setIsEditingEmergency] = useState(false);
 
   // Form states for profile completion
-  const [profession, setProfession] = useState('');
-  const [ashaId, setAshaId] = useState('');
-  const [instName, setInstName] = useState('');
+  const [profession, setProfession] = useState(companionData?.profession || '');
+  const [ashaId, setAshaId] = useState(companionData?.ashaId || '');
+  const [instName, setInstName] = useState(companionData?.instName || '');
   
   const [photo, setPhoto] = useState<File | null>(null);
   const [clearance, setClearance] = useState<File | null>(null);
